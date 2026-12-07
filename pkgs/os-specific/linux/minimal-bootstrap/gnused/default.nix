@@ -66,7 +66,9 @@ bash.runCommand "${pname}-${version}"
     # Configure
     export CC="tcc -B ${tinycc.libs}/lib"
     export LD=tcc
-    ./configure \
+    # Use the bootstrap Bash for Autoconf and its generated scripts.
+    export CONFIG_SHELL="$SHELL"
+    "$CONFIG_SHELL" ./configure \
       --build=${fakeBuildPlatform} \
       --host=${fakeHostPlatform} \
       --disable-shared \

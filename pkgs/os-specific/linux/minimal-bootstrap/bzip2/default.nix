@@ -47,11 +47,12 @@ bash.runCommand "${pname}-${version}"
     tar xzf ${src}
     cd bzip2-${version}
 
-    # Build
+    # TinyCC writes the archive symbol index itself.
     make \
       -j $NIX_BUILD_CORES \
       CC="tcc -B ${tinycc.libs}/lib" \
       AR="tcc -ar" \
+      RANLIB=: \
       bzip2 bzip2recover
 
     # Install
