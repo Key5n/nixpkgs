@@ -206,6 +206,16 @@ stdenv.mkDerivation (finalAttrs: {
     && (stdenv.hostPlatform.libc == "glibc" || stdenv.hostPlatform.libc == "musl")
     && !stdenv.hostPlatform.isAarch32;
 
+  preCheck = ''
+    # Unsandboxed builders may have no passwd or group entry visible to Coreutils.
+    if ! src/id -un >/dev/null 2>&1 || ! src/id -gn >/dev/null 2>&1; then
+      for test in tests/help/help-version.sh tests/misc/io-errors.sh \
+        tests/chown/separator.sh tests/id/uid.sh tests/id/zero.sh; do
+        sed -i '2i exit 77' "$test"
+      done
+    fi
+  '';
+
   enableParallelBuilding = true;
 
   env = {

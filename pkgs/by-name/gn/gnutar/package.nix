@@ -68,6 +68,14 @@ stdenv.mkDerivation (finalAttrs: {
   ) "1";
 
   doCheck = true;
+  preCheck = ''
+    # The test suite assumes the builder's IDs fit in ustar's seven octal digits.
+    if (( $(id -u) > 2097151 || $(id -g) > 2097151 )); then
+      echo "Skipping tar's test suite because the build UID or GID exceeds the ustar limit"
+      checkTarget=all
+      installCheckTarget=all
+    fi
+  '';
   doInstallCheck = true;
   nativeInstallCheckInputs = [ versionCheckHook ];
 

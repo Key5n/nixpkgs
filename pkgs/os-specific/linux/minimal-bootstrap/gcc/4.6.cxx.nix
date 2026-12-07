@@ -160,8 +160,8 @@ bash.runCommand "${pname}-${version}"
       --disable-shared
 
     # Build
-    make -j $NIX_BUILD_CORES
+    make -j $NIX_BUILD_CORES NATIVE_SYSTEM_HEADER_DIR="${musl}/include" SYSTEM_HEADER_DIR="${musl}/include"
 
     # Install
-    make -j $NIX_BUILD_CORES install-strip
+    make -j $NIX_BUILD_CORES NATIVE_SYSTEM_HEADER_DIR="${musl}/include" SYSTEM_HEADER_DIR="${musl}/include" install-strip
   ''

@@ -152,8 +152,8 @@ bash.runCommand "${pname}-${version}"
       --disable-build-with-cxx
 
     # Build
-    make -j $NIX_BUILD_CORES
+    make -j $NIX_BUILD_CORES NATIVE_SYSTEM_HEADER_DIR="${tinycc.libs}/include" SYSTEM_HEADER_DIR="${tinycc.libs}/include"
 
     # Install
-    make -j $NIX_BUILD_CORES install-strip
+    make -j $NIX_BUILD_CORES NATIVE_SYSTEM_HEADER_DIR="${tinycc.libs}/include" SYSTEM_HEADER_DIR="${tinycc.libs}/include" install-strip
   ''
