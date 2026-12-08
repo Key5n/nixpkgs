@@ -160,6 +160,11 @@ stdenv.mkDerivation (finalAttrs: {
     in
     lib.optionalString (finalAttrs.finalPackage.doCheck) ''
       sed '/${tdRegexp}/d' -i test/test-list.h
+
+      # These tests require passwd and group entries for the build user.
+      if ! id -un >/dev/null 2>&1 || ! id -gn >/dev/null 2>&1; then
+        sed -E -i '/[(,][[:space:]]*(platform_output|get_group)[[:space:]]*[),]/d' test/test-list.h
+      fi
     '';
 
   nativeBuildInputs = [
