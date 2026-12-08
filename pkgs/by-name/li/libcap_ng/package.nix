@@ -109,6 +109,12 @@ stdenv.mkDerivation (finalAttrs: {
 
   preCheck = ''
     patchShebangs bindings/test bindings/python3/test
+
+    # change_id_test resolves the current UID before testing supplementary groups.
+    if ! id -un >/dev/null 2>&1; then
+      substituteInPlace src/test/Makefile \
+        --replace-fail 'TESTS = $(check_PROGRAMS)' 'TESTS = $(filter-out change_id_test,$(check_PROGRAMS))'
+    fi
   '';
 
   meta = {
