@@ -138,7 +138,6 @@ stdenv.mkDerivation (finalAttrs: {
   checkInputs = [
     # Make sure the unit tests have passed
     nix-util-tests.tests.run
-    nix-store-tests.tests.run
     nix-expr-tests.tests.run
     nix-fetchers-tests.tests.run
     nix-flake-tests.tests.run
@@ -146,6 +145,8 @@ stdenv.mkDerivation (finalAttrs: {
     # Make sure the functional tests have passed
     nix-functional-tests
   ]
+  # The store test fixtures contain absolute /nix/store paths.
+  ++ lib.optional (builtins.storeDir == "/nix/store") nix-store-tests.tests.run
   ++
     lib.optionals
       (
