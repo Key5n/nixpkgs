@@ -61,6 +61,8 @@ stdenv.mkDerivation (finalAttrs: {
     "AR=${stdenv.cc.targetPrefix}ar"
     "REDO=posix_right"
   ]
+  # Use the fixed release timestamp for the 2026f now.ck test.
+  ++ lib.optional (finalAttrs.version == "2026f") "CHECK_NOW_TIMESTAMP=1793168209"
   ++ lib.optionals stdenv.hostPlatform.isWindows [
     "CFLAGS+=-DHAVE_DIRECT_H"
     "CFLAGS+=-DHAVE_FCHMOD=0"
@@ -115,7 +117,7 @@ stdenv.mkDerivation (finalAttrs: {
     cp tzfile.h "$dev/include/tzfile.h"
   '';
 
-  preCheck = ''
+  preCheck = lib.optionalString (finalAttrs.version != "2026f") ''
     # Releases 2026e and 2026f fail if built on or after 2026-11-01
     # Mitigate this and potential future issues by testing with the release timestamp
     # See: https://lists.iana.org/hyperkitty/list/tz@iana.org/message/WCIAEEDCPA5HT3LLJK6YQ6FH7ND5ORIK/
