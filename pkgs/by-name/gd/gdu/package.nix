@@ -48,6 +48,7 @@ buildGoModule (finalAttrs: {
         "TestStoredAnalyzer" # https://github.com/dundee/gdu/issues/371
         "TestAnalyzePathWithIgnoring"
         "TestTopDirFollowSymlink"
+        "TestOutputFileError" # The local sandbox root can be writable by the builder.
       ];
     in
     [ "-skip=^${builtins.concatStringsSep "$|^" skippedTests}$" ];
