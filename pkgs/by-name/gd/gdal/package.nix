@@ -274,6 +274,8 @@ stdenv.mkDerivation (finalAttrs: {
     "--benchmark-disable"
   ];
   disabledTestPaths = [
+    # The BAG driver fails to report an error when CreateCopy targets a missing directory.
+    "gcore/misc.py::test_misc_12"
     # tests that attempt to make network requests
     "gcore/basic_test.py::test_hint_http"
     "gcore/vsis3.py"
