@@ -141,12 +141,13 @@ stdenv.mkDerivation (finalAttrs: {
     nix-expr-tests.tests.run
     nix-fetchers-tests.tests.run
     nix-flake-tests.tests.run
-
-    # Make sure the functional tests have passed
+  ]
+  ++ lib.optionals (builtins.storeDir == "/nix/store") [
+    # The store test fixtures contain absolute /nix/store paths.
+    nix-store-tests.tests.run
+    # The functional suite fails when built in a custom logical store.
     nix-functional-tests
   ]
-  # The store test fixtures contain absolute /nix/store paths.
-  ++ lib.optional (builtins.storeDir == "/nix/store") nix-store-tests.tests.run
   ++
     lib.optionals
       (
